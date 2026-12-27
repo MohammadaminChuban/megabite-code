@@ -1,0 +1,69 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>megabite-code | پشتیبان تصمیم تشخیصی</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<button class="theme-toggle secondary" onclick="toggleTheme()">🌓</button>
+
+<h1>megabite-code</h1>
+<p><a href="/diagnose/" style="color:var(--primary);">→ ورود به تشخیص مرحله‌ای</a></p>
+<div class="warn">این ابزار آموزشی است و جایگزین تشخیص پزشک نیست. خروجی‌ها صرفاً برای یادگیری الگوریتم‌های جستجو و امتیازدهی روی گراف دانش BODHI-S هستند.</div>
+
+<div class="layout">
+
+  <div>
+    <div class="card">
+      <h3>تشخیص تک‌علامتی (الگوریتم‌ها)</h3>
+      <label>علامت:</label>
+      <input id="symptom" list="symptoms" placeholder="مثلاً Fever" style="width:100%; margin-top:6px;">
+      <datalist id="symptoms"></datalist>
+
+      <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+        <select id="algo">
+          <option value="astar">A*</option>
+          <option value="ucs">UCS</option>
+          <option value="greedy">Greedy</option>
+          <option value="idastar">IDA*</option>
+        </select>
+        <button onclick="run()">اجرا</button>
+        <button class="secondary" onclick="compare()">مقایسه</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>ویزارد مرحله‌ای</h3>
+      <p style="font-size:13px; color:var(--text-2);">علائم را مرحله‌به‌مرحله اضافه کن تا درصد بیماری‌های کاندید را ببینی. درصدها امتیاز heuristic نرمال‌شده هستند، نه احتمال کالیبره‌شده پزشکی.</p>
+      <div id="wizard-chips" class="chips"></div>
+      <input id="wizard-symptom" list="symptoms" placeholder="علامت را جستجو و اضافه کن" style="width:100%; margin-top:10px;">
+      <button class="secondary" onclick="wizardNext()" style="margin-top:8px;">به‌روزرسانی درصدها</button>
+      <div id="wizard-result"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h3>نتیجه</h3>
+      <div id="result">هنوز چیزی اجرا نشده است.</div>
+    </div>
+
+    <div class="card">
+      <h3>مقایسه الگوریتم‌ها</h3>
+      <canvas id="compare-chart" height="220"></canvas>
+      <div id="compare-table"></div>
+    </div>
+  </div>
+
+</div>
+
+<div id="toast-root"></div>
+
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

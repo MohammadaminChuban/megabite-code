@@ -1,0 +1,51 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تشخیص مرحله‌ای | megabite-code</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+<h1>تشخیص مرحله‌ای</h1>
+<div class="warn">این ابزار آموزشی است و جایگزین تشخیص پزشک نیست. درصدها امتیاز heuristic نرمال‌شده هستند.</div>
+
+<div class="card">
+  <div class="steps">
+    <div class="step active" data-step="1"><span>۱</span> دسته‌بندی</div>
+    <div class="step" data-step="2"><span>۲</span> علائم</div>
+    <div class="step" data-step="3"><span>۳</span> نتیجه</div>
+  </div>
+</div>
+
+<div class="card" id="step1">
+  <h3>مرحله ۱: کدام دسته‌بندی؟</h3>
+  <input id="cat-search" placeholder="جستجوی دسته (انگلیسی)" style="width:100%;">
+  <div id="cat-grid" class="cat-grid"></div>
+</div>
+
+<div class="card" id="step2" style="display:none;">
+  <h3>مرحله ۲: علائم را انتخاب کن</h3>
+  <p style="font-size:13px; color:var(--text-2);">دسته‌بندی: <b id="cat-title"></b></p>
+  <input id="sym-search" placeholder="جستجوی علامت فارسی یا انگلیسی" style="width:100%;">
+  <div id="sym-grid" class="sym-grid"></div>
+  <div class="chips" id="chosen-chips"></div>
+  <div style="margin-top:12px; display:flex; gap:8px;">
+    <button class="secondary" onclick="goStep(1)">بازگشت</button>
+    <button onclick="compute()">نمایش بیماری‌های احتمالی</button>
+  </div>
+</div>
+
+<div class="card" id="step3" style="display:none;">
+  <h3>مرحله ۳: بیماری‌های احتمالی</h3>
+  <div id="result"></div>
+  <div style="margin-top:12px;">
+    <button class="secondary" onclick="goStep(2)">بازگشت به علائم</button>
+  </div>
+</div>
+
+<div id="toast-root"></div>
+<script src="{% static 'js/diagnose.js' %}"></script>
+</body>
+</html>
